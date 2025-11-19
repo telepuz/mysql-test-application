@@ -1,6 +1,6 @@
 export
 
-VERSION:="1.0.0"
+VERSION:="1.0.1"
 GIT_REVISION?=`git rev-parse --short HEAD`
 BUILD_DATE?=`date -u +%Y.%m.%d_%H:%M:%S`
 

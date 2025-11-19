@@ -37,7 +37,8 @@ func New(name, host, port, user, password, dbname string) (*Mysql, error) {
 	if err != nil {
 		return nil, fmt.Errorf("mysql.New: %v", err)
 	}
-	db.SetConnMaxLifetime(time.Minute * 3)
+	db.SetConnMaxLifetime(30 * time.Second)
+	db.SetConnMaxIdleTime(10 * time.Second)
 	db.SetMaxOpenConns(10)
 	db.SetMaxIdleConns(10)
 	return &Mysql{
